@@ -21,7 +21,7 @@
 
 Most robot-writing work imitates **only the pen trajectory**. Writing on a board is a *contact-rich* task: the robot must also press with the right force, and the board pushes back. This project learns **both** the position and the contact-force profile from a few human demonstrations and tracks them with a **position/force impedance controller**, so the robot writes as the demonstrator intended even when the start pose or the surface stiffness changes.
 
-| | |
+| | Summary |
 |---|---|
 | **Demonstrations** | 5 direct (kinesthetic) demonstrations of “ETRI” on a whiteboard |
 | **Data** | 22,923 raw samples → 2,049 informative samples after preprocessing (threshold 0.05) |
@@ -34,15 +34,18 @@ Most robot-writing work imitates **only the pen trajectory**. Writing on a board
 ## Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Demo["① Direct demonstration"]
+        direction LR
         H([Human guides the arm]) --> FT[Robotiq F/T sensor<br/>100 Hz]
         H --> FK[Franka state<br/>pose + quaternion]
     end
     subgraph Learn["② Imitation learning"]
+        direction LR
         P[Pre-processing<br/>normalize · quantize · resample] --> L[LSTM ×5 layers<br/>autoregressive rollout]
     end
     subgraph Ctrl["③ Execution"]
+        direction LR
         I[Linear interpolation<br/>to 1 kHz reference] --> Z[Hybrid position/force<br/>impedance controller] --> R([Franka Panda<br/>writes on board])
     end
     FT --> P
@@ -75,7 +78,10 @@ M_d\,\ddot{\tilde x} + B_d\,\dot{\tilde x} + K_d\,\tilde x - f_d = -f_e,\qquad \
 Solving for the commanded acceleration and mapping it through the dynamics gives the control torque
 
 ```math
-\tau = M(q)J^{-1}(q)\Big\{\ddot x_d + M_d^{-1}B_d\dot{\tilde x} + M_d^{-1}K_d\tilde x - M_d^{-1}f_d + M_d^{-1}f_e - \dot J(q,\dot q)\dot q\Big\} + \mathcal N(q,\dot q) - J^\top(q) f_e
+\begin{aligned}
+\tau = {} & M(q)J^{-1}(q)\Big\{\ddot x_d + M_d^{-1}B_d\dot{\tilde x} + M_d^{-1}K_d\tilde x \\
+& \qquad - M_d^{-1}f_d + M_d^{-1}f_e - \dot J(q,\dot q)\dot q\Big\} + \mathcal N(q,\dot q) - J^\top(q) f_e
+\end{aligned}
 ```
 
 with $\mathcal N(q,\dot q)=C(q,\dot q)\dot q+G(q)$ for feedback linearization.
