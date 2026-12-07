@@ -11,7 +11,7 @@
 
 <img src="assets/writing_experiment.gif" width="70%" alt="Direct demonstration and autonomous writing on a whiteboard">
 
-<sub><b>First (직접교시):</b> kinesthetic (direct) demonstration of the word “ETRI”. <b>Then (임피던스 제어기):</b> the robot writes it alone, tracking the learned position <i>and</i> force profile with the impedance controller.</sub>
+<sub><b>First:</b> kinesthetic (direct) demonstration of the word “ETRI”. <b>Then:</b> the robot writes it alone, tracking the learned position <i>and</i> force profile with the impedance controller.</sub>
 
 </div>
 
